@@ -83,12 +83,12 @@ TOKEN: {
     | < ID: ["a"-"z","A"-"Z","_"] (["a"-"z","A"-"Z","0"-"9","_"])* >    
 
 
-    | < PUNCT_LPAREN "(" >
-    | < PUNCT_RPAREN ")" >
-    | < PUNCT_LBRACE "{" >
-    | < PUNCT_RBRACE"}" >
-    | < PUNCT_EQ "=" >
-    | < PUNCT_SEMI";" >
+    | < PUNCT_LPAREN: "(" >
+    | < PUNCT_RPAREN: ")" >
+    | < PUNCT_LBRACE: "{" >
+    | < PUNCT_RBRACE: "}" >
+    | < PUNCT_EQ: "=" >
+    | < PUNCT_SEMI: ";" >
 
     
     
