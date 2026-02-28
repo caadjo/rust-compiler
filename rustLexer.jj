@@ -1,0 +1,26 @@
+options {
+  STATIC = false;
+}
+
+PARSER_BEGIN(RustLexer)
+public class RustLexer {
+  public static void main(String[] args) throws Exception {
+    java.io.FileInputStream fis = new java.io.FileInputStream(args[0]);
+    RustLexer lexer = new RustLexer(fis);
+    Token t;
+    while ((t = lexer.getNextToken()).kind != EOF) {
+      String className = tokenImage[t.kind].replaceAll("\"", "");
+      System.out.println(className + " " + t.image);
+    }
+  }
+}
+PARSER_END(RustLexer)
+
+SKIP: {
+  " " | "\t" | "\n" | "\r"
+}
+
+SKIP: {
+  <"//" (~["\n"])*>
+}
+
