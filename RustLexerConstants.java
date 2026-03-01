@@ -112,6 +112,18 @@ public interface RustLexerConstants {
   int KW_TRY = 56;
   /** RegularExpression Id. */
   int ID = 57;
+  /** RegularExpression Id. */
+  int PUNCT_LPAREN = 58;
+  /** RegularExpression Id. */
+  int PUNCT_RPAREN = 59;
+  /** RegularExpression Id. */
+  int PUNCT_LBRACE = 60;
+  /** RegularExpression Id. */
+  int PUNCT_RBRACE = 61;
+  /** RegularExpression Id. */
+  int PUNCT_EQ = 62;
+  /** RegularExpression Id. */
+  int PUNCT_SEMI = 63;
 
   /** Lexical state. */
   int DEFAULT = 0;
@@ -176,6 +188,12 @@ public interface RustLexerConstants {
     "\"yield\"",
     "\"try\"",
     "<ID>",
+    "\"(\"",
+    "\")\"",
+    "\"{\"",
+    "\"}\"",
+    "\"=\"",
+    "\";\"",
   };
 
 }

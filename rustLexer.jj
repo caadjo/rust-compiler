@@ -9,7 +9,7 @@ public class RustLexer {
     RustLexer lexer = new RustLexer(fis);
     Token t;
     while ((t = lexer.getNextToken()).kind != EOF) {
-      String className = tokenImage[t.kind].replaceAll("\"", "");
+      String className = tokenImage[t.kind].replace("\"", "").replace("<", "").replace(">", "");
       System.out.println(className + " " + t.image);
     }
   }
@@ -82,14 +82,61 @@ TOKEN: {
 
     | < ID: ["a"-"z","A"-"Z","_"] (["a"-"z","A"-"Z","0"-"9","_"])* >    
 
-
-    | < PUNCT_LPAREN: "(" >
+    // pontuação
+    TOKEN :
+{
+      < PUNCT_LPAREN: "(" >
     | < PUNCT_RPAREN: ")" >
     | < PUNCT_LBRACE: "{" >
     | < PUNCT_RBRACE: "}" >
-    | < PUNCT_EQ: "=" >
+    | < PUNCT_LBRACKET: "[" >
+    | < PUNCT_RBRACKET: "]" >
+    | < PUNCT_COMMA: "," >
     | < PUNCT_SEMI: ";" >
-
-    
+    | < PUNCT_COLON: ":" >
+    | < PUNCT_DCOLON: "::" >
+    | < PUNCT_DOT: "." >
+    | < PUNCT_DOTDOT: ".." >
+    | < PUNCT_DOTDOTDOT: "..." >
+    | < PUNCT_DOTDOTEQ: "..=" >
+    | < PUNCT_EQ: "=" >
+    | < PUNCT_PLUSEQ: "+=" >
+    | < PUNCT_MINUSEQ: "-=" >
+    | < PUNCT_MULTEQ: "*=" >
+    | < PUNCT_DIVEQ: "/=" >
+    | < PUNCT_MODEQ: "%=" >
+    | < PUNCT_XOREQ: "^=" >
+    | < PUNCT_ANDEQ: "&=" >
+    | < PUNCT_OREQ: "|=" >
+    | < PUNCT_LSHIFTEQ: "<<=" >
+    | < PUNCT_RSHIFTEQ: ">>=" >
+    | < PUNCT_LT: "<" >
+    | < PUNCT_LTEQ: "<=" >
+    | < PUNCT_EQEQ: "==" >
+    | < PUNCT_NEQ: "!=" >
+    | < PUNCT_GTEQ: ">=" >
+    | < PUNCT_GT: ">" >
+    | < PUNCT_ANDAND: "&&" >
+    | < PUNCT_OROR: "||" >
+    | < PUNCT_NOT: "!" 
+    | < PUNCT_TILDE: "~" >
+    | < PUNCT_XOR: "^" >
+    | < PUNCT_AND: "&" >
+    | < PUNCT_OR: "|" >
+    | < PUNCT_LSHIFT: "<<" >
+    | < PUNCT_RSHIFT: ">>" >
+    | < PUNCT_PLUS: "+" >
+    | < PUNCT_MINUS: "-" >
+    | < PUNCT_MULT: "*" >
+    | < PUNCT_DIV: "/" >
+    | < PUNCT_MOD: "%" >
+    | < PUNCT_ARROW: "->" >
+    | < PUNCT_LARROW: "<-" >
+    | < PUNCT_FATARROW: "=>" >
+    | < PUNCT_AT: "@" >
+    | < PUNCT_HASH: "#" >
+    | < PUNCT_DOLLAR: "$" >
+    | < PUNCT_QUESTION: "?" >
+}
     
 }

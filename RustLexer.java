@@ -6,7 +6,7 @@ public class RustLexer implements RustLexerConstants {
     RustLexer lexer = new RustLexer(fis);
     Token t;
     while ((t = lexer.getNextToken()).kind != EOF) {
-      String className = tokenImage[t.kind].replaceAll("\"", "");
+      String className = tokenImage[t.kind].replace("\"", "").replace("<", "").replace(">", "");
       System.out.println(className + " " + t.image);
     }
   }
@@ -151,7 +151,7 @@ public class RustLexer implements RustLexerConstants {
   /** Generate ParseException. */
   public ParseException generateParseException() {
 	 jj_expentries.clear();
-	 boolean[] la1tokens = new boolean[58];
+	 boolean[] la1tokens = new boolean[64];
 	 if (jj_kind >= 0) {
 	   la1tokens[jj_kind] = true;
 	   jj_kind = -1;
@@ -168,7 +168,7 @@ public class RustLexer implements RustLexerConstants {
 		 }
 	   }
 	 }
-	 for (int i = 0; i < 58; i++) {
+	 for (int i = 0; i < 64; i++) {
 	   if (la1tokens[i]) {
 		 jj_expentry = new int[1];
 		 jj_expentry[0] = i;
