@@ -243,4 +243,21 @@ TOKEN: {
       ( <SUFFIX> )?
   >
 }
+// string
 
+TOKEN: {
+  < STRING_LITERAL:
+      "\""
+      (
+
+          [" "-"!", "#"-"[", "]"-"~"]
+        | <QUOTE_ESCAPE>
+        | <ASCII_ESCAPE>
+        | <UNICODE_ESCAPE>
+
+        | "\n"
+      )*
+      "\""
+      ( <SUFFIX> )?
+  >
+}
