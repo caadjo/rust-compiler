@@ -284,5 +284,16 @@ TOKEN: {
   >
 }
 
-
-
+TOKEN: {
+  < BYTE_STRING_LITERAL:
+      "b\""
+      (
+          [" "-"!", "#"-"[", "]"-"~"]
+        | <BYTE_ESCAPE>
+        | "\\\n"
+        | "\n"
+      )*
+      "\""
+      ( <SUFFIX> )?
+  >
+}
