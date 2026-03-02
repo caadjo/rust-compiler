@@ -5,13 +5,33 @@ options {
 PARSER_BEGIN(RustLexer)
 public class RustLexer {
   public static void main(String[] args) throws Exception {
-    java.io.FileInputStream fis = new java.io.FileInputStream(args[0]);
-    RustLexer lexer = new RustLexer(fis);
-    Token t;
-    while ((t = lexer.getNextToken()).kind != EOF) {
-      String className = tokenImage[t.kind].replace("\"", "").replace("<", "").replace(">", "");
-      System.out.println(className + " " + t.image);
-    }
+      java.io.FileInputStream fis = new java.io.FileInputStream(args[0]);
+      RustLexer lexer = new RustLexer(fis);
+      Token t;
+      while ((t = lexer.getNextToken()).kind != EOF) {
+          String image = tokenImage[t.kind];
+          String className;
+          if (image.startsWith("\"")) {
+              // keyword ou pontuação: busca pelo kind no enum gerado
+              className = kindToName(t.kind);
+          } else {
+              className = image.replace("<", "").replace(">", "");
+          }
+          System.out.println(className + " " + t.image);
+      }
+  }
+
+  static String kindToName(int kind) {
+
+      java.lang.reflect.Field[] fields = RustLexerConstants.class.getDeclaredFields();
+      for (java.lang.reflect.Field f : fields) {
+          try {
+              if (f.getType() == int.class && f.getInt(null) == kind) {
+                  return f.getName();
+              }
+          } catch (Exception e) {}
+      }
+      return tokenImage[kind];
   }
 }
 PARSER_END(RustLexer)
@@ -28,7 +48,7 @@ SKIP: {
 }
 
 TOKEN: {
-  | < KW_FN: "fn" >
+   < KW_FN: "fn" >
   | < KW_LET: "let" >
   | < KW_AS: "as" >
   | < KW_ASYNC: "async" >
@@ -169,15 +189,15 @@ TOKEN: {
 
 TOKEN: {
   < #FLOAT_EXPONENT: 
-    ["e","E"] ["+","-"]? (["0"-"9","_"])* ["0"-"9"] (["0"-"9","_"])* >
+    ["e","E"] (["+","-"])? (["0"-"9","_"])* ["0"-"9"] (["0"-"9","_"])* >
 
   | < FLOAT_LITERAL:
       // DEC FLOAT_LITERAL
-      ( ["0"-"9"] (["0"-"9","_"]*) "." )
-    | ( ["0"-"9"] (["0"-"9","_"]*) "." ["0"-"9"] (["0"-"9","_"]*) (<SUFFIX_NO_E>)? )
+      ( ["0"-"9"] (["0"-"9","_"])* "." )
+    | ( ["0"-"9"] (["0"-"9","_"])* "." ["0"-"9"] (["0"-"9","_"])* (<SUFFIX_NO_E>)? )
     | ( 
-        ["0"-"9"] (["0"-"9","_"]*) ("." ["0"-"9"] (["0"-"9","_"]*))? 
-        ( ["e","E"] ["+","-"]? (["0"-"9","_"])* ["0"-"9"] (["0"-"9","_"]*) (<SUFFIX>)? )
+        ["0"-"9"] (["0"-"9","_"])* ("." ["0"-"9"] (["0"-"9","_"])*)?
+        ( ["e","E"] (["+","-"])? (["0"-"9","_"])* ["0"-"9"] (["0"-"9","_"])* (<SUFFIX>)? )
       )
   >
 }

@@ -121,9 +121,111 @@ public interface RustLexerConstants {
   /** RegularExpression Id. */
   int PUNCT_RBRACE = 61;
   /** RegularExpression Id. */
-  int PUNCT_EQ = 62;
+  int PUNCT_LBRACKET = 62;
   /** RegularExpression Id. */
-  int PUNCT_SEMI = 63;
+  int PUNCT_RBRACKET = 63;
+  /** RegularExpression Id. */
+  int PUNCT_COMMA = 64;
+  /** RegularExpression Id. */
+  int PUNCT_SEMI = 65;
+  /** RegularExpression Id. */
+  int PUNCT_COLON = 66;
+  /** RegularExpression Id. */
+  int PUNCT_DCOLON = 67;
+  /** RegularExpression Id. */
+  int PUNCT_DOT = 68;
+  /** RegularExpression Id. */
+  int PUNCT_DOTDOT = 69;
+  /** RegularExpression Id. */
+  int PUNCT_DOTDOTDOT = 70;
+  /** RegularExpression Id. */
+  int PUNCT_DOTDOTEQ = 71;
+  /** RegularExpression Id. */
+  int PUNCT_EQ = 72;
+  /** RegularExpression Id. */
+  int PUNCT_PLUSEQ = 73;
+  /** RegularExpression Id. */
+  int PUNCT_MINUSEQ = 74;
+  /** RegularExpression Id. */
+  int PUNCT_MULTEQ = 75;
+  /** RegularExpression Id. */
+  int PUNCT_DIVEQ = 76;
+  /** RegularExpression Id. */
+  int PUNCT_MODEQ = 77;
+  /** RegularExpression Id. */
+  int PUNCT_XOREQ = 78;
+  /** RegularExpression Id. */
+  int PUNCT_ANDEQ = 79;
+  /** RegularExpression Id. */
+  int PUNCT_OREQ = 80;
+  /** RegularExpression Id. */
+  int PUNCT_LSHIFTEQ = 81;
+  /** RegularExpression Id. */
+  int PUNCT_RSHIFTEQ = 82;
+  /** RegularExpression Id. */
+  int PUNCT_LT = 83;
+  /** RegularExpression Id. */
+  int PUNCT_LTEQ = 84;
+  /** RegularExpression Id. */
+  int PUNCT_EQEQ = 85;
+  /** RegularExpression Id. */
+  int PUNCT_NEQ = 86;
+  /** RegularExpression Id. */
+  int PUNCT_GTEQ = 87;
+  /** RegularExpression Id. */
+  int PUNCT_GT = 88;
+  /** RegularExpression Id. */
+  int PUNCT_ANDAND = 89;
+  /** RegularExpression Id. */
+  int PUNCT_OROR = 90;
+  /** RegularExpression Id. */
+  int PUNCT_NOT = 91;
+  /** RegularExpression Id. */
+  int PUNCT_TILDE = 92;
+  /** RegularExpression Id. */
+  int PUNCT_XOR = 93;
+  /** RegularExpression Id. */
+  int PUNCT_AND = 94;
+  /** RegularExpression Id. */
+  int PUNCT_OR = 95;
+  /** RegularExpression Id. */
+  int PUNCT_LSHIFT = 96;
+  /** RegularExpression Id. */
+  int PUNCT_RSHIFT = 97;
+  /** RegularExpression Id. */
+  int PUNCT_PLUS = 98;
+  /** RegularExpression Id. */
+  int PUNCT_MINUS = 99;
+  /** RegularExpression Id. */
+  int PUNCT_MULT = 100;
+  /** RegularExpression Id. */
+  int PUNCT_DIV = 101;
+  /** RegularExpression Id. */
+  int PUNCT_MOD = 102;
+  /** RegularExpression Id. */
+  int PUNCT_ARROW = 103;
+  /** RegularExpression Id. */
+  int PUNCT_LARROW = 104;
+  /** RegularExpression Id. */
+  int PUNCT_FATARROW = 105;
+  /** RegularExpression Id. */
+  int PUNCT_AT = 106;
+  /** RegularExpression Id. */
+  int PUNCT_HASH = 107;
+  /** RegularExpression Id. */
+  int PUNCT_DOLLAR = 108;
+  /** RegularExpression Id. */
+  int PUNCT_QUESTION = 109;
+  /** RegularExpression Id. */
+  int SUFFIX = 110;
+  /** RegularExpression Id. */
+  int SUFFIX_NO_E = 111;
+  /** RegularExpression Id. */
+  int INTEGER_LITERAL = 112;
+  /** RegularExpression Id. */
+  int FLOAT_EXPONENT = 113;
+  /** RegularExpression Id. */
+  int FLOAT_LITERAL = 114;
 
   /** Lexical state. */
   int DEFAULT = 0;
@@ -192,8 +294,59 @@ public interface RustLexerConstants {
     "\")\"",
     "\"{\"",
     "\"}\"",
-    "\"=\"",
+    "\"[\"",
+    "\"]\"",
+    "\",\"",
     "\";\"",
+    "\":\"",
+    "\"::\"",
+    "\".\"",
+    "\"..\"",
+    "\"...\"",
+    "\"..=\"",
+    "\"=\"",
+    "\"+=\"",
+    "\"-=\"",
+    "\"*=\"",
+    "\"/=\"",
+    "\"%=\"",
+    "\"^=\"",
+    "\"&=\"",
+    "\"|=\"",
+    "\"<<=\"",
+    "\">>=\"",
+    "\"<\"",
+    "\"<=\"",
+    "\"==\"",
+    "\"!=\"",
+    "\">=\"",
+    "\">\"",
+    "\"&&\"",
+    "\"||\"",
+    "\"!\"",
+    "\"~\"",
+    "\"^\"",
+    "\"&\"",
+    "\"|\"",
+    "\"<<\"",
+    "\">>\"",
+    "\"+\"",
+    "\"-\"",
+    "\"*\"",
+    "\"/\"",
+    "\"%\"",
+    "\"->\"",
+    "\"<-\"",
+    "\"=>\"",
+    "\"@\"",
+    "\"#\"",
+    "\"$\"",
+    "\"?\"",
+    "<SUFFIX>",
+    "<SUFFIX_NO_E>",
+    "<INTEGER_LITERAL>",
+    "<FLOAT_EXPONENT>",
+    "<FLOAT_LITERAL>",
   };
 
 }
