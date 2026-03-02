@@ -271,4 +271,18 @@ TOKEN: {
   >
 }
 
+TOKEN: {
+  < BYTE_LITERAL:
+      "b'"
+      (
+
+          [" "-"&", "("-"[", "]"-"~"]
+        | <BYTE_ESCAPE>
+      )
+      "'"
+      ( <SUFFIX> )?
+  >
+}
+
+
 
