@@ -9,7 +9,7 @@ public class RustLexer implements RustLexerConstants {
           String image = tokenImage[t.kind];
           String className;
           if (image.startsWith("\"")) {
-              // keyword ou pontuação: busca pelo kind no enum gerado
+
               className = kindToName(t.kind);
           } else {
               className = image.replace("<", "").replace(">", "");
@@ -181,7 +181,7 @@ public class RustLexer implements RustLexerConstants {
   /** Generate ParseException. */
   public ParseException generateParseException() {
 	 jj_expentries.clear();
-	 boolean[] la1tokens = new boolean[115];
+	 boolean[] la1tokens = new boolean[124];
 	 if (jj_kind >= 0) {
 	   la1tokens[jj_kind] = true;
 	   jj_kind = -1;
@@ -204,7 +204,7 @@ public class RustLexer implements RustLexerConstants {
 		 }
 	   }
 	 }
-	 for (int i = 0; i < 115; i++) {
+	 for (int i = 0; i < 124; i++) {
 	   if (la1tokens[i]) {
 		 jj_expentry = new int[1];
 		 jj_expentry[0] = i;

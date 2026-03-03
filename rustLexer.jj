@@ -12,7 +12,7 @@ public class RustLexer {
           String image = tokenImage[t.kind];
           String className;
           if (image.startsWith("\"")) {
-              // keyword ou pontuação: busca pelo kind no enum gerado
+
               className = kindToName(t.kind);
           } else {
               className = image.replace("<", "").replace(">", "");

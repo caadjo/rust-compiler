@@ -226,6 +226,24 @@ public interface RustLexerConstants {
   int FLOAT_EXPONENT = 113;
   /** RegularExpression Id. */
   int FLOAT_LITERAL = 114;
+  /** RegularExpression Id. */
+  int QUOTE_ESCAPE = 115;
+  /** RegularExpression Id. */
+  int ASCII_ESCAPE = 116;
+  /** RegularExpression Id. */
+  int UNICODE_ESCAPE = 117;
+  /** RegularExpression Id. */
+  int CHAR_LITERAL = 118;
+  /** RegularExpression Id. */
+  int STRING_LITERAL = 119;
+  /** RegularExpression Id. */
+  int BYTE_ESCAPE = 120;
+  /** RegularExpression Id. */
+  int BYTE_LITERAL = 121;
+  /** RegularExpression Id. */
+  int BYTE_STRING_LITERAL = 122;
+  /** RegularExpression Id. */
+  int LIFETIME_TOKEN = 123;
 
   /** Lexical state. */
   int DEFAULT = 0;
@@ -347,6 +365,15 @@ public interface RustLexerConstants {
     "<INTEGER_LITERAL>",
     "<FLOAT_EXPONENT>",
     "<FLOAT_LITERAL>",
+    "<QUOTE_ESCAPE>",
+    "<ASCII_ESCAPE>",
+    "<UNICODE_ESCAPE>",
+    "<CHAR_LITERAL>",
+    "<STRING_LITERAL>",
+    "<BYTE_ESCAPE>",
+    "<BYTE_LITERAL>",
+    "<BYTE_STRING_LITERAL>",
+    "<LIFETIME_TOKEN>",
   };
 
 }
